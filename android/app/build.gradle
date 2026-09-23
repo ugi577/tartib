@@ -16,10 +16,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // K-27 (standar ADR-033 mahad-askar-app-v3): APK yang dibagikan dibangun
+    // `assembleDebug` (pnpm build:apk), jadi debug ikut dikeraskan — R8
+    // (minify + shrink), tidak debuggable. Penanda tangan = keystore debug di
+    // mesin pembangun; sidik jarinya dikunci di MainActivity.SIDIK_JARI_RESMI.
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

@@ -4,6 +4,53 @@ Log keputusan permanen. **Entry terbaru di ATAS.** Format: `K-xx — tanggal —
 
 ---
 
+## K-27 — 2026-09-23 — Identitas pengembang baru, watermark di semua layar, pengerasan APK (anti-crack)
+
+Arahan Ahmad: *"ubah semua watermark jadi : ahmadbs@askarquran dan nomor kontaknya jg untuk semua
+proyek sy, lalu build ulang setelah pasang anti crack"*. Keputusan:
+
+1. **Identitas pengembang** = `ahmadbs@askarquran`, kontak **085212351117** (wa.me/6285212351117).
+   Kartu "Kontak Developer" di Pengaturan › Tentang (`TentangView`) kini menampilkan
+   `ahmadbs@askarquran` + `tel:085212351117` (nomor tidak berubah). Identitas lama
+   `achshoks@askarquran` tidak lagi ada di kode/UI; catatan sejarah (PLAN, PROJECT-STATE, K-lama)
+   sengaja tidak ditulis ulang.
+2. **Watermark** `ahmadbs@askarquran · 085212351117` dipasang kembali di SEMUA view (dulu
+   `dev achshoks@askarquran` di `<footer>` fixed, terhapus di sesi 22 commit `1afaa34`). Ditempatkan
+   di wadah fixed yang sama dengan kapsul nav bawah (`src/app/page.tsx`), tepat di atas nav (celah
+   4px), ikut `env(safe-area-inset-bottom)`, 10px, `text-teks-redup/70`, teks saja, `pointer-events:
+   none`, `select-none`, `print:hidden`. Diukur di headless Chrome 375×667 (CDP) di 10 view:
+   kotak watermark 91–284 × 579–589, nav mulai y=593, dokumen 375px (nol overflow), sentuhan di
+   titik tengah watermark jatuh ke elemen di bawahnya, saat digulir ke akhir konten terbawah
+   berakhir di y=555 (24px di atas watermark), media print → `display:none`.
+3. **Pengerasan APK** — standar ADR-033 mahad-askar-app-v3 (dan log Atlas-Al-Quran 2026-09-05):
+   - `capacitor.config.ts` `android.webContentsDebuggingEnabled: false` + `MainActivity`
+     `WebView.setWebContentsDebuggingEnabled(false)` setelah `super.onCreate` → WebView tidak bisa
+     dibuka lewat `chrome://inspect` di build mana pun.
+   - `android/app/build.gradle`: release DAN debug `minifyEnabled true` + `shrinkResources true` +
+     `proguard-android-optimize.txt`; debug `debuggable false` (APK yang dibagikan = `assembleDebug`).
+     `proguard-rules.pro` (salinan aturan v3): jaga `id.tartib.app.MainActivity`, jaga
+     `com.capacitorjs.plugins.**` (Filesystem/Share, kode terbuka), `-renamesourcefileattribute`.
+     Capacitor membawa consumer rules untuk kelas plugin. `mapping.txt` di
+     `android/app/build/outputs/mapping/debug/` (tidak di-commit).
+   - `next.config.mjs`: `productionBrowserSourceMaps: false`, `compiler.removeConsole` (kecuali
+     `error`/`warn`) di produksi — berlaku juga untuk situs GitHub Pages. Kode klien tidak meng-import
+     `package.json` (sudah begitu; bila versi perlu ditampilkan, suntik lewat `env` seperti v3).
+   - `AndroidManifest.xml` `android:allowBackup="false"`.
+   - **Cek tanda tangan saat mulai** (`MainActivity.SIDIK_JARI_RESMI`, pola v3, offline): SHA-256
+     sertifikat penandatangan dibandingkan konstanta; tidak cocok → dialog "Bukan rilis resmi" lalu
+     `finishAffinity()`. **Keystore resmi = keystore DEBUG mesin pembangun** `~/.android/debug.keystore`
+     (CN=Android Debug, berlaku s.d. 2056) karena `pnpm build:apk` = `assembleDebug` tanpa
+     `signingConfigs` dan proyek tidak punya keystore rilis. SHA-256 =
+     `a234e709feb5813f912412c08673df0afd43ceee4070048815c3ff0450a659e6` — dihitung dengan `keytool`
+     dari keystore itu dan cocok dengan `apksigner verify --print-certs` pada APK debug sebelumnya.
+     **Membangun di mesin lain (debug.keystore berbeda) atau pindah ke keystore rilis = konstanta WAJIB
+     diganti**, kalau tidak APK resmi pun menolak berjalan.
+- **Batas yang JUJUR:** JavaScript di APK **selalu bisa dibaca** (bundel Next hanya di-minify); siapa pun
+  yang bisa mengubah bytecode Java juga bisa mencabut cek tanda tangan. Ini hanya menaikkan batas:
+  repack kasual gagal, WebView tidak bisa di-inspect, lapisan Java teracak, tanpa source map/log.
+  Keystore debug bersifat per-mesin dan tidak dirahasiakan seketat keystore rilis — perlindungannya
+  lebih lemah daripada v3 (keystore rilis khusus).
+
 ## K-26 — 2026-09-08 — Sesi 22 — pembersihan kekacauan untuk rilis publik: cetak mengikuti kertas, header kompak, copy-paste struktur, kejujuran produk
 
 Arahan Ahmed: *"banyak sekali kekacauan di proyek ini, spt header di beberapa menu terlalu besar, fungsi

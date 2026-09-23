@@ -6,6 +6,12 @@ const config: CapacitorConfig = {
   appId: 'id.tartib.app',
   appName: 'Tartib',
   webDir: 'out',
+  android: {
+    // K-27: WebView tidak bisa dibuka lewat chrome://inspect di build mana pun
+    // (MainActivity juga memaksa setWebContentsDebuggingEnabled(false)).
+    // Debug UI lewat `pnpm dev` di Chrome desktop.
+    webContentsDebuggingEnabled: false,
+  },
 };
 
 export default config;

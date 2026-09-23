@@ -16,6 +16,15 @@ const nextConfig = {
   distDir,
   basePath,
   ...(basePath ? { assetPrefix: `${basePath}/` } : {}),
+  // K-27 (standar ADR-033 mahad-askar-app-v3): tanpa source map di bundel —
+  // kalau ikut, kode sumber TypeScript terbaca dari APK / situs publik.
+  productionBrowserSourceMaps: false,
+  compiler: {
+    // console.log/info/debug dibuang dari bundel produksi; error & warn tetap.
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
+  },
+  // Versi aplikasi TIDAK dibaca dengan `import pkg from 'package.json'` di kode
+  // klien (seluruh isinya ikut ke bundel). Bila perlu, suntik lewat `env`.
 };
 
 export default nextConfig;

@@ -66,6 +66,13 @@ pnpm build      # static export ke ./out
 pnpm build:apk  # static export + cap sync + gradlew assembleDebug (perlu Android SDK)
 ```
 
+APK dikeraskan (R8, WebView tidak bisa di-inspect, tanpa source map/log) dan
+memeriksa sertifikat penandatangannya saat dibuka: APK yang ditandatangani
+kunci lain menolak berjalan. Membangun APK dengan keystore berbeda berarti
+konstanta `SIDIK_JARI_RESMI` di `MainActivity.java` wajib disesuaikan.
+
+Pengembang: ahmadbs@askarquran · 085212351117
+
 ## Deployment
 
 Repo ini di-deploy otomatis ke GitHub Pages (branch `main`) lewat
