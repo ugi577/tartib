@@ -568,7 +568,7 @@ export function KbmMatriksView() {
               id="kbm-guru"
               value={formEntri.guru}
               onChange={(e) => setFormEntri({ ...formEntri, guru: e.target.value })}
-              placeholder="mis. Ust. Farhan, Pembina Asrama"
+              placeholder="mis. Musyrif, Wali Kelas"
               className={`mt-1 ${KELAS.input}`}
             />
           </div>

@@ -23,7 +23,7 @@
 //     hapus, impor .docx. Tidak terikat acara maupun fase H-offset.
 
 import { useCallback, useEffect, useState } from 'react';
-import { seedSopAmanah } from '../db/seed';
+import { bersihkanNamaLamaStruktur, seedSopAmanah } from '../db/seed';
 import { bacaZip } from '../lib/impor/zip';
 import { parseXmlLite } from '../lib/impor/xml';
 import { dokumenXmlKeSopPapan, sopPapanDariJson, type HasilImporPapan } from '../lib/impor/dokumenSopPapan';
@@ -86,6 +86,7 @@ export function SopView({ onBuka }: PropsSopView = {}) {
   const muatBaku = useCallback(async () => {
     setMemuatBaku(true);
     try {
+      await bersihkanNamaLamaStruktur();
       let semua = await sopSvc.daftarSop({ baku: true });
       if (semua.length === 0) {
         // Race seed-vs-load pada data yang baru dibuat & kondisi pasca-

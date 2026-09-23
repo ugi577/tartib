@@ -40,7 +40,7 @@ export const TAG_BAKU = 'e-Konfirmasi Kehadiran';
 // tidak terdaftar (mis. Custom) tidak punya preset — pengguna mengisi sendiri.
 export const PRESET_KATEGORI: Readonly<Record<string, ReadonlyArray<BidangKonfirmasi>>> = {
   'Tasyakuran Khatam': [
-    { label: 'Nama santri yang khatam', placeholder: 'mis. Ahmad Fauzan' },
+    { label: 'Nama santri yang khatam', placeholder: 'mis. Ahmad' },
     { label: 'Jumlah santri yang khatam', tipe: 'pilihan', opsi: ['1', '2', '3', '4', '5'] },
   ],
   Maulid: [
@@ -112,7 +112,7 @@ function inputDasar(f: { id: string; label: string; tipe: 'teks' | 'pilihan'; wa
   }
   const ph =
     f.id === 'nama'
-      ? ' placeholder="Contoh: Ustadz Muhammad"'
+      ? ' placeholder="Contoh: Ahmad"'
       : f.id === 'domisili'
         ? ' placeholder="Contoh: Bogor, Jakarta, Bandung"'
         : f.id === 'wa'

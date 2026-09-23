@@ -21,7 +21,7 @@ export interface EntriJadwal {
   jamKe: number;
   kelas: string; // mis. 'VII-A' atau 'Halaqah 1' atau 'Semua Santri'
   mapel: string; // mis. 'Tahfidz' atau 'Qiyamullail berjamaah'
-  guru?: string; // mis. 'Ust. Farhan' atau 'Musyrif'
+  guru?: string; // peran atau nama pengampu (opsional)
   ruang?: string;
   warna?: string; // warna sorotan sel: 'kuning' | 'hijau' | 'biru' | 'oranye' | 'abu'
 }

@@ -65,12 +65,11 @@ describe('Semua preset KBM bawaan', () => {
     }
   });
 
-  it('tidak memuat nama pribadi guru — hanya peran generik atau kosong (aplikasi publik)', () => {
-    // Sapaan yang lazim mendahului nama orang; peran generik ("Guru PAI",
-    // "Musyrif Halaqah", "Pengampu Nahwu") tidak memakai sapaan ini.
-    const polaNamaPribadi = /\b(Ust\.|Bu|Pak|Drs\.|Miss|Mr\.|KH\.|Kiai|Habib|Gus|Ning)\s+\S/;
+  it('tidak memuat nama guru — kolom guru dibiarkan kosong agar diisi pengguna (aplikasi publik)', () => {
     for (const p of DAFTAR_PRESET_KBM) {
-      for (const e of p.entri) expect(e.guru ?? '').not.toMatch(polaNamaPribadi);
+      for (const e of p.entri) {
+        expect(e.guru).toBeUndefined();
+      }
     }
   });
 });

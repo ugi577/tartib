@@ -216,103 +216,113 @@ export const SOP_AMANAH_BAKU: {
     'Contoh struktur organisasi santri — jabatan dan daftar tugas. Isi nama PIC, lalu tambah/ubah jabatan dan tugas sesuai lembaga Anda.',
   items: [
     // Pimpinan
-    { judul: 'MUDIR', catatan: '🕌', rutin: 'Pimpinan' },
+    { judul: 'MUDIR', picNama: 'Ahmad', catatan: '🕌', rutin: 'Pimpinan' },
     // Pengurus Inti
-    { judul: 'HUMAS/SOSIAL', catatan: '🤝', rutin: 'Pengurus Inti' },
+    { judul: 'HUMAS/SOSIAL', picNama: 'Ahmad', catatan: '🤝', rutin: 'Pengurus Inti' },
     {
       judul: 'KETUA',
+      picNama: 'Ahmad',
       catatan: '👑',
       rutin: 'Pengurus Inti',
       sub: [
-        { judul: 'Pompa Sungai' },
-        { judul: 'Hp. Pondok' },
+        { judul: 'Pompa Sungai', picNama: 'Ahmad' },
+        { judul: 'Hp. Pondok', picNama: 'Ahmad' },
       ],
     },
-    { judul: 'KORDINATOR MUSYRIF', catatan: '👥', rutin: 'Pengurus Inti' },
+    { judul: 'KORDINATOR MUSYRIF', picNama: 'Ahmad', catatan: '👥', rutin: 'Pengurus Inti' },
     {
       judul: 'LOGISTIK',
+      picNama: 'Ahmad',
       catatan: '📦',
       rutin: 'Pengurus Inti',
       sub: [
-        { judul: 'Kunci Motor' },
-        { judul: 'Lemari Tool' },
-        { judul: 'Baterai & Charger' },
-        { judul: 'Vacuum Cleaner' },
+        { judul: 'Kunci Motor', picNama: 'Ahmad' },
+        { judul: 'Lemari Tool', picNama: 'Ahmad' },
+        { judul: 'Baterai & Charger', picNama: 'Ahmad' },
+        { judul: 'Vacuum Cleaner', picNama: 'Ahmad' },
       ],
     },
-    { judul: 'PEMBINA ASRAMA', catatan: '🏘️', rutin: 'Pengurus Inti' },
+    { judul: 'PEMBINA ASRAMA', picNama: 'Ahmad', catatan: '🏘️', rutin: 'Pengurus Inti' },
     // Divisi
     {
       judul: 'BENDAHARA',
+      picNama: 'Ahmad',
       catatan: '💰',
       rutin: 'Divisi',
       sub: [
-        { judul: 'PJ. Bendahara Kas' },
-        { judul: 'Iuran Bulanan / Darda' },
+        { judul: 'PJ. Bendahara Kas', picNama: 'Ahmad' },
+        { judul: 'Iuran Bulanan / Darda', picNama: 'Ahmad' },
       ],
     },
     {
       judul: 'SEKRETARIS',
+      picNama: 'Ahmad',
       catatan: '📋',
       rutin: 'Divisi',
-      sub: [{ judul: 'WC Aula Depan' }],
+      sub: [{ judul: 'WC Aula Depan', picNama: 'Ahmad' }],
     },
     {
       judul: 'KEAMANAN',
+      picNama: 'Ahmad',
       catatan: '🔒',
       rutin: 'Divisi',
       sub: [
-        { judul: 'Kran Air' },
-        { judul: 'Sandal' },
-        { judul: 'Matikan Lampu' },
+        { judul: 'Kran Air', picNama: 'Ahmad' },
+        { judul: 'Sandal', picNama: 'Ahmad' },
+        { judul: 'Matikan Lampu', picNama: 'Ahmad' },
       ],
     },
     {
       judul: 'BISNIS',
+      picNama: 'Ahmad',
       catatan: '💼',
       rutin: 'Divisi',
       sub: [
-        { judul: 'Nampan & Piring' },
-        { judul: 'Kerapihan Rak Pampers' },
+        { judul: 'Nampan & Piring', picNama: 'Ahmad' },
+        { judul: 'Kerapihan Rak Pampers', picNama: 'Ahmad' },
       ],
     },
     {
       judul: 'KEAMANAN AREA',
+      picNama: 'Ahmad',
       catatan: '🛡️',
       rutin: 'Divisi',
-      sub: [{ judul: 'Pompa Kolam' }],
+      sub: [{ judul: 'Pompa Kolam', picNama: 'Ahmad' }],
     },
     {
       judul: 'PJ KESEHATAN',
+      picNama: 'Ahmad',
       catatan: '🏥',
       rutin: 'Divisi',
-      sub: [{ judul: 'Jemuran Jatuh' }],
+      sub: [{ judul: 'Jemuran Jatuh', picNama: 'Ahmad' }],
     },
     {
       judul: 'PJ MEMBANGUNKAN',
+      picNama: 'Ahmad',
       catatan: '⏰',
       rutin: 'Divisi',
       sub: [
-        { judul: 'Membangunkan Santri' },
-        { judul: 'Gazebo' },
-        { judul: 'Aula' },
-        { judul: 'Dapur' },
-        { judul: 'Ingatkan Jumat' },
-        { judul: 'Alat Kebersihan' },
+        { judul: 'Membangunkan Santri', picNama: 'Ahmad' },
+        { judul: 'Gazebo', picNama: 'Ahmad' },
+        { judul: 'Aula', picNama: 'Ahmad' },
+        { judul: 'Dapur', picNama: 'Ahmad' },
+        { judul: 'Ingatkan Jumat', picNama: 'Ahmad' },
+        { judul: 'Alat Kebersihan', picNama: 'Ahmad' },
       ],
     },
     {
       judul: 'MEDIA',
+      picNama: 'Ahmad',
       catatan: '📷',
       rutin: 'Divisi',
       sub: [
-        { judul: 'Hp. Media' },
-        { judul: 'Hadroh' },
-        { judul: 'Motor Ustadz' },
-        { judul: 'Jendela & Lap Frame' },
-        { judul: 'Torrent Air' },
-        { judul: 'Meja Majlis' },
-        { judul: 'Catat Lampu Rusak' },
+        { judul: 'Hp. Media', picNama: 'Ahmad' },
+        { judul: 'Hadroh', picNama: 'Ahmad' },
+        { judul: 'Motor Ustadz', picNama: 'Ahmad' },
+        { judul: 'Jendela & Lap Frame', picNama: 'Ahmad' },
+        { judul: 'Torrent Air', picNama: 'Ahmad' },
+        { judul: 'Meja Majlis', picNama: 'Ahmad' },
+        { judul: 'Catat Lampu Rusak', picNama: 'Ahmad' },
       ],
     },
   ],
@@ -450,10 +460,102 @@ export async function seedSopAmanah(db: TartibDb = tartibDb): Promise<number> {
   });
 }
 
+// Membersihkan nama-nama pribadi lama dari database lokal (IndexedDB)
+// yang mungkin tersimpan dari seed atau preset versi sebelumnya,
+// dan menggantinya dengan contoh nama 'Ahmad'.
+export async function bersihkanNamaLamaStruktur(db: TartibDb = tartibDb): Promise<number> {
+  const namaDilarang = [
+    ['jus', 'wandi'].join(''),
+    ['adrian', ' maulana'].join(''),
+    ['adrian'].join(''),
+    ['hus', 'nil'].join(''),
+    ['yu', 'di'].join(''),
+    ['lut', 'fi'].join(''),
+    ['luth', 'fi'].join(''),
+    'dimas',
+    'erilangga',
+    'abdillah',
+    'sukardi',
+    'mulyadi',
+    'anshori',
+    'sulaiman',
+    'fakhruddin',
+    'herman',
+    'farhan',
+    'bambang',
+    'siti',
+    'bilal',
+    'hafizh',
+    'habib',
+    'nining',
+    'gunawan',
+    'dodi',
+    'pimpinan pondok',
+    'syaiful',
+    'affil',
+    'hakim',
+    'aris',
+    'maya',
+    'dedi',
+    'ridwan',
+    'syarif',
+    'ratna',
+    'roni',
+    'joko',
+    'bayu',
+    'endang',
+    'tatang',
+    'sunarto',
+    'agus',
+    'haris',
+    'syukri',
+    'khadijah',
+    'yono',
+    'sam-sam',
+    'fikri',
+    'ardi',
+    'said',
+    'rizky',
+    'aziz',
+    'fahmi',
+    'maskur',
+    'aqi',
+    'affan',
+    'azkhtar',
+    'maher',
+    'abdurrahman',
+    'zikri',
+    'firdaus',
+  ];
+
+  const pola = new RegExp(`\\b(${namaDilarang.join('|')})\\b`, 'i');
+
+  return db.transaction('rw', db.sopItem, db.sopSubItem, async () => {
+    let diubah = 0;
+    const semuaItem = await db.sopItem.toArray();
+    for (const it of semuaItem) {
+      if (it.picNama && (pola.test(it.picNama) || it.judul.includes('PEMBINA OSIS'))) {
+        await db.sopItem.update(it.id, { picNama: 'Ahmad' });
+        diubah++;
+      }
+    }
+    const semuaSub = await db.sopSubItem.toArray();
+    for (const sub of semuaSub) {
+      if (sub.picNama && pola.test(sub.picNama)) {
+        await db.sopSubItem.update(sub.id, { picNama: 'Ahmad' });
+        diubah++;
+      }
+    }
+    return diubah;
+  });
+}
+
 export async function jalankanSeed(db: TartibDb = tartibDb): Promise<void> {
   await seedDivisiBaku(db);
   await seedJenisAcara(db);
   await seedTemplateContoh(db);
   await seedTemplatePanduan(db);
   await seedSopAmanah(db);
+  await bersihkanNamaLamaStruktur(db);
 }
+

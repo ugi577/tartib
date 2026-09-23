@@ -2,7 +2,7 @@
 //
 // Sesi 22: nama hari kanonik ('Jumat', bukan "Jum'at"); `ke` pada daftarJam
 // selalu berurutan & unik (kunci sel), `nomorSesi` = JP resmi; kolom `guru`
-// hanya peran generik ("Guru PAI", "Musyrif Halaqah") — aplikasi publik tidak
+// dibiarkan kosong agar diisi pengguna sendiri — aplikasi publik tidak
 // membawa nama orang.
 import type { ModelJadwalKbm } from '../../types/kbm';
 
@@ -28,24 +28,24 @@ export const PRESET_KBM_5_HARI: ModelJadwalKbm = {
   daftarKelas: ['VII-A', 'VII-B', 'VIII-A', 'IX-A'],
   entri: [
     // Senin
-    { id: '1', hari: 'Senin', jamKe: 1, kelas: 'VII-A', mapel: 'Upacara Bendera', guru: 'Wali Kelas VII-A' },
-    { id: '2', hari: 'Senin', jamKe: 2, kelas: 'VII-A', mapel: 'Pendidikan Agama Islam', guru: 'Guru PAI' },
-    { id: '3', hari: 'Senin', jamKe: 3, kelas: 'VII-A', mapel: 'Pendidikan Agama Islam', guru: 'Guru PAI' },
-    { id: '4', hari: 'Senin', jamKe: 5, kelas: 'VII-A', mapel: 'Matematika', guru: 'Guru Matematika' },
-    { id: '5', hari: 'Senin', jamKe: 6, kelas: 'VII-A', mapel: 'Matematika', guru: 'Guru Matematika' },
-    { id: '6', hari: 'Senin', jamKe: 8, kelas: 'VII-A', mapel: 'Bahasa Indonesia', guru: 'Guru Bahasa Indonesia' },
-    { id: '7', hari: 'Senin', jamKe: 9, kelas: 'VII-A', mapel: 'Bahasa Indonesia', guru: 'Guru Bahasa Indonesia' },
-    { id: '8', hari: 'Senin', jamKe: 10, kelas: 'VII-A', mapel: 'Tahfidz Sore', guru: 'Musyrif Tahfidz' },
+    { id: '1', hari: 'Senin', jamKe: 1, kelas: 'VII-A', mapel: 'Upacara Bendera' },
+    { id: '2', hari: 'Senin', jamKe: 2, kelas: 'VII-A', mapel: 'Pendidikan Agama Islam' },
+    { id: '3', hari: 'Senin', jamKe: 3, kelas: 'VII-A', mapel: 'Pendidikan Agama Islam' },
+    { id: '4', hari: 'Senin', jamKe: 5, kelas: 'VII-A', mapel: 'Matematika' },
+    { id: '5', hari: 'Senin', jamKe: 6, kelas: 'VII-A', mapel: 'Matematika' },
+    { id: '6', hari: 'Senin', jamKe: 8, kelas: 'VII-A', mapel: 'Bahasa Indonesia' },
+    { id: '7', hari: 'Senin', jamKe: 9, kelas: 'VII-A', mapel: 'Bahasa Indonesia' },
+    { id: '8', hari: 'Senin', jamKe: 10, kelas: 'VII-A', mapel: 'Tahfidz Sore' },
 
     // Selasa
-    { id: '9', hari: 'Selasa', jamKe: 1, kelas: 'VII-A', mapel: 'IPA Terpadu', guru: 'Guru IPA' },
-    { id: '10', hari: 'Selasa', jamKe: 2, kelas: 'VII-A', mapel: 'IPA Terpadu', guru: 'Guru IPA' },
-    { id: '11', hari: 'Selasa', jamKe: 3, kelas: 'VII-A', mapel: 'Bahasa Arab', guru: 'Guru Bahasa Arab' },
-    { id: '12', hari: 'Selasa', jamKe: 5, kelas: 'VII-A', mapel: 'Bahasa Arab', guru: 'Guru Bahasa Arab' },
-    { id: '13', hari: 'Selasa', jamKe: 6, kelas: 'VII-A', mapel: 'Bahasa Inggris', guru: 'Guru Bahasa Inggris' },
-    { id: '14', hari: 'Selasa', jamKe: 8, kelas: 'VII-A', mapel: 'Bahasa Inggris', guru: 'Guru Bahasa Inggris' },
-    { id: '15', hari: 'Selasa', jamKe: 9, kelas: 'VII-A', mapel: 'IPS', guru: 'Guru IPS' },
-    { id: '16', hari: 'Selasa', jamKe: 10, kelas: 'VII-A', mapel: 'Pramuka / Ekskul', guru: 'Tim Pembina' },
+    { id: '9', hari: 'Selasa', jamKe: 1, kelas: 'VII-A', mapel: 'IPA Terpadu' },
+    { id: '10', hari: 'Selasa', jamKe: 2, kelas: 'VII-A', mapel: 'IPA Terpadu' },
+    { id: '11', hari: 'Selasa', jamKe: 3, kelas: 'VII-A', mapel: 'Bahasa Arab' },
+    { id: '12', hari: 'Selasa', jamKe: 5, kelas: 'VII-A', mapel: 'Bahasa Arab' },
+    { id: '13', hari: 'Selasa', jamKe: 6, kelas: 'VII-A', mapel: 'Bahasa Inggris' },
+    { id: '14', hari: 'Selasa', jamKe: 8, kelas: 'VII-A', mapel: 'Bahasa Inggris' },
+    { id: '15', hari: 'Selasa', jamKe: 9, kelas: 'VII-A', mapel: 'IPS' },
+    { id: '16', hari: 'Selasa', jamKe: 10, kelas: 'VII-A', mapel: 'Pramuka / Ekskul' },
   ],
   dibuatPada: new Date().toISOString(),
 };
@@ -68,20 +68,20 @@ export const PRESET_KBM_6_HARI: ModelJadwalKbm = {
   daftarKelas: ['1 Diniyah (Ula)', '2 Diniyah (Wustha)', '3 Diniyah (Ulya)'],
   entri: [
     // Senin
-    { id: '101', hari: 'Senin', jamKe: 1, kelas: '1 Diniyah (Ula)', mapel: 'Nahwu Jurumiyyah', guru: 'Pengampu Nahwu' },
-    { id: '102', hari: 'Senin', jamKe: 2, kelas: '1 Diniyah (Ula)', mapel: 'Nahwu Jurumiyyah', guru: 'Pengampu Nahwu' },
-    { id: '103', hari: 'Senin', jamKe: 3, kelas: '1 Diniyah (Ula)', mapel: 'Shorof Amtsilah', guru: 'Pengampu Shorof' },
-    { id: '104', hari: 'Senin', jamKe: 5, kelas: '1 Diniyah (Ula)', mapel: 'Fiqih Fathul Qorib', guru: 'Pengasuh Pondok' },
-    { id: '105', hari: 'Senin', jamKe: 6, kelas: '1 Diniyah (Ula)', mapel: 'Aqidah Sanusiyyah', guru: 'Pengampu Aqidah' },
-    { id: '106', hari: 'Senin', jamKe: 7, kelas: '1 Diniyah (Ula)', mapel: 'Hadits Arbain Nawawi', guru: 'Pengampu Hadits' },
+    { id: '101', hari: 'Senin', jamKe: 1, kelas: '1 Diniyah (Ula)', mapel: 'Nahwu Jurumiyyah' },
+    { id: '102', hari: 'Senin', jamKe: 2, kelas: '1 Diniyah (Ula)', mapel: 'Nahwu Jurumiyyah' },
+    { id: '103', hari: 'Senin', jamKe: 3, kelas: '1 Diniyah (Ula)', mapel: 'Shorof Amtsilah' },
+    { id: '104', hari: 'Senin', jamKe: 5, kelas: '1 Diniyah (Ula)', mapel: 'Fiqih Fathul Qorib' },
+    { id: '105', hari: 'Senin', jamKe: 6, kelas: '1 Diniyah (Ula)', mapel: 'Aqidah Sanusiyyah' },
+    { id: '106', hari: 'Senin', jamKe: 7, kelas: '1 Diniyah (Ula)', mapel: 'Hadits Arbain Nawawi' },
 
     // Selasa
-    { id: '107', hari: 'Selasa', jamKe: 1, kelas: '1 Diniyah (Ula)', mapel: 'Tarikh Islam', guru: 'Pengampu Tarikh' },
-    { id: '108', hari: 'Selasa', jamKe: 2, kelas: '1 Diniyah (Ula)', mapel: 'Tajwid Tuhfatul Athfal', guru: 'Pengampu Tajwid' },
-    { id: '109', hari: 'Selasa', jamKe: 3, kelas: '1 Diniyah (Ula)', mapel: 'Matematika Dasar', guru: 'Guru Matematika' },
-    { id: '110', hari: 'Selasa', jamKe: 5, kelas: '1 Diniyah (Ula)', mapel: 'Bahasa Indonesia', guru: 'Guru Bahasa Indonesia' },
-    { id: '111', hari: 'Selasa', jamKe: 6, kelas: '1 Diniyah (Ula)', mapel: 'Bahasa Arab (Insya)', guru: 'Pengampu Bahasa Arab' },
-    { id: '112', hari: 'Selasa', jamKe: 7, kelas: '1 Diniyah (Ula)', mapel: 'Khath / Imla', guru: 'Pengampu Khath' },
+    { id: '107', hari: 'Selasa', jamKe: 1, kelas: '1 Diniyah (Ula)', mapel: 'Tarikh Islam' },
+    { id: '108', hari: 'Selasa', jamKe: 2, kelas: '1 Diniyah (Ula)', mapel: 'Tajwid Tuhfatul Athfal' },
+    { id: '109', hari: 'Selasa', jamKe: 3, kelas: '1 Diniyah (Ula)', mapel: 'Matematika Dasar' },
+    { id: '110', hari: 'Selasa', jamKe: 5, kelas: '1 Diniyah (Ula)', mapel: 'Bahasa Indonesia' },
+    { id: '111', hari: 'Selasa', jamKe: 6, kelas: '1 Diniyah (Ula)', mapel: 'Bahasa Arab (Insya)' },
+    { id: '112', hari: 'Selasa', jamKe: 7, kelas: '1 Diniyah (Ula)', mapel: 'Khath / Imla' },
   ],
   dibuatPada: new Date().toISOString(),
 };
@@ -99,17 +99,17 @@ export const PRESET_KBM_ROSTER_TAHFIDZ: ModelJadwalKbm = {
   ],
   daftarKelas: ['Halaqah Ula (Juz 1-5)', 'Halaqah Wustha (Juz 6-15)', 'Halaqah Mutqinin (Juz 16-30)'],
   entri: [
-    { id: '201', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Ziyadah 1/2 Halaman', guru: 'Musyrif Halaqah Ula' },
-    { id: '202', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Muroja’ah 1/4 Juz', guru: 'Musyrif Halaqah Ula' },
-    { id: '203', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Tasmi’ Berpasangan', guru: 'Musyrif Halaqah Ula' },
+    { id: '201', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Ziyadah 1/2 Halaman' },
+    { id: '202', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Muroja’ah 1/4 Juz' },
+    { id: '203', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Ula (Juz 1-5)', mapel: 'Tasmi’ Berpasangan' },
 
-    { id: '204', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Ziyadah 1 Halaman Penuh', guru: 'Musyrif Halaqah Wustha' },
-    { id: '205', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Muroja’ah 1/2 Juz', guru: 'Musyrif Halaqah Wustha' },
-    { id: '206', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Uji Hafalan Pekanan', guru: 'Tim Penguji Tahfidz' },
+    { id: '204', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Ziyadah 1 Halaman Penuh' },
+    { id: '205', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Muroja’ah 1/2 Juz' },
+    { id: '206', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Wustha (Juz 6-15)', mapel: 'Uji Hafalan Pekanan' },
 
-    { id: '207', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Ziyadah & Qira’at', guru: 'Pengasuh Tahfidz' },
-    { id: '208', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Muroja’ah 1 Juz Bil-Ghaib', guru: 'Musyrif Halaqah Mutqinin' },
-    { id: '209', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Kajian Kaidah Tajwid Jazariyyah', guru: 'Pengasuh Tahfidz' },
+    { id: '207', hari: 'Senin', jamKe: 1, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Ziyadah & Qira’at' },
+    { id: '208', hari: 'Senin', jamKe: 2, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Muroja’ah 1 Juz Bil-Ghaib' },
+    { id: '209', hari: 'Senin', jamKe: 3, kelas: 'Halaqah Mutqinin (Juz 16-30)', mapel: 'Kajian Kaidah Tajwid Jazariyyah' },
   ],
   dibuatPada: new Date().toISOString(),
 };

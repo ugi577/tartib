@@ -68,7 +68,7 @@ export function FormSubTugas({ terbuka, mode, induk, form, onUbah, onSimpan, onT
           id={`${p}-pic`}
           value={form.picNama}
           onChange={(e) => onUbah({ ...form, picNama: e.target.value })}
-          placeholder="Boleh dikosongkan"
+          placeholder="mis. Ahmad"
           className={`mt-1 ${KELAS.input}`}
         />
       </div>

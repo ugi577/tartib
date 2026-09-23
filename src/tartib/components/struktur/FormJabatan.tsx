@@ -72,7 +72,7 @@ export function FormJabatan({ terbuka, mode, form, onUbah, onSimpan, onTutup, er
           id={`${p}-pic`}
           value={form.picNama}
           onChange={(e) => onUbah({ ...form, picNama: e.target.value })}
-          placeholder="Boleh dikosongkan dulu"
+          placeholder="mis. Ahmad"
           className={`mt-1 ${KELAS.input}`}
         />
       </div>
