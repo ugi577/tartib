@@ -139,7 +139,7 @@ export function TentangView() {
         <h3 className={KELAS.judulKartu}>Kontak Developer</h3>
         <p className="mt-1 text-sm text-teks-sedang">
           Pengembangan &amp; dukungan aplikasi ini dikelola oleh:{' '}
-          <span className="font-medium text-teks-kuat">achshoks@askarquran</span>
+          <span className="font-medium text-teks-kuat">ahmadbs@askarquran</span>
         </p>
         <p className="mt-2 text-sm text-teks-sedang">
           WhatsApp / telepon:{' '}
