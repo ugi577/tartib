@@ -4,6 +4,20 @@ Log keputusan permanen. **Entry terbaru di ATAS.** Format: `K-xx — tanggal —
 
 ---
 
+## K-28 — 2026-09-24 — Edisi uji & edisi penuh (dua APK, opsi 1A)
+
+Arahan Ahmad: APK yang diunduh tanpa bayar tidak terbuka penuh; setelah bayar (QRIS/transfer) dibuka penuh.
+Keputusan: satu basis kode, flag build `NEXT_PUBLIC_EDISI` (`src/tartib/lib/edisi.ts`), **bawaan `uji`** (fail-safe).
+`npm run apk:uji` / `npm run apk:penuh` → `output/apk/tartib-v<versi>-<edisi>.apk`.
+
+- **Uji:** semua modul & katalog preset terbuka; batas ringan di lapisan service — papan SOP kustom ≤ 2
+  (papan baku tidak dihitung; berlaku untuk tambah, duplikat, impor) dan template aktif ≤ 4 (2 bawaan + 2
+  buatan sendiri; versi yang diarsip tidak dihitung). Watermark & kontak tampil. Kaki cetak
+  "Dibuat dengan Syajarah.Tartib (versi gratis) · 0852-1235-1117" lewat kotak margin `@page` — mengisi margin
+  kertas saja, ukuran lembar tidak berubah. **Cadangan tidak pernah dikunci.**
+- **Penuh:** tanpa batas, tanpa watermark/kontak/kaki cetak (diverifikasi: string kontak tidak ada di bundel APK penuh).
+- Kode aktivasi (opsi 1B) menyusul bila 1A stabil. Tes: `edisiUji.test.ts`.
+
 ## K-27 — 2026-09-23 — Identitas pengembang baru, watermark di semua layar, pengerasan APK (anti-crack)
 
 Arahan Ahmad: *"ubah semua watermark jadi : ahmadbs@askarquran dan nomor kontaknya jg untuk semua

@@ -13,6 +13,7 @@
 // basePath GitHub Pages); ⌘K benar-benar membuka pencarian.
 
 import Link from 'next/link';
+import { EDISI_UJI } from '../tartib/lib/edisi';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AcaraView } from '../tartib/components/AcaraView';
@@ -260,9 +261,11 @@ function Konten() {
           satu wadah fixed → watermark selalu di atas nav & ikut safe-area,
           teks saja, tidak menangkap sentuhan, tidak ikut tercetak. */}
       <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden pointer-events-none">
-        <p className="pointer-events-none mb-1 select-none text-center text-[10px] leading-none tracking-wide text-teks-redup/70">
-          ahmadbs@askarquran · 085212351117
-        </p>
+        {EDISI_UJI && (
+          <p className="pointer-events-none mb-1 select-none text-center text-[10px] leading-none tracking-wide text-teks-redup/70">
+            ahmadbs@askarquran · 085212351117
+          </p>
+        )}
         <nav
           aria-label="Navigasi utama"
           className={`pointer-events-auto nav-capsule mx-4 mb-3 flex items-center gap-1 rounded-2xl border border-emerald-400/35 bg-aksen-900/85 px-2 py-1 shadow-[0_12px_36px_rgba(16,71,56,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl backdrop-saturate-150 sm:gap-2 sm:px-4 sm:py-1.5 ${

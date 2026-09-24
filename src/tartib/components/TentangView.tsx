@@ -10,6 +10,7 @@
 
 import { DIVISI_BAKU } from '../db/seed';
 import { KELAS } from '../ui/kelas';
+import { EDISI_UJI } from '../lib/edisi';
 
 const KEMAMPUAN: ReadonlyArray<{ tab: string; judul: string; isi: string }> = [
   {
@@ -135,6 +136,7 @@ export function TentangView() {
         </p>
       </section>
 
+      {EDISI_UJI && (
       <section className={KELAS.kartuIsi}>
         <h3 className={KELAS.judulKartu}>Kontak Developer</h3>
         <p className="mt-1 text-sm text-teks-sedang">
@@ -148,6 +150,7 @@ export function TentangView() {
           </a>
         </p>
       </section>
+      )}
     </div>
   );
 }

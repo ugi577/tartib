@@ -7,6 +7,8 @@
     "lint": "next lint",
     "build": "next build",
     "build:apk": "next build && cap sync android && cd android && ./gradlew assembleDebug",
+    "apk:uji": "NEXT_PUBLIC_EDISI=uji next build && cap sync android && (cd android && ./gradlew assembleDebug) && mkdir -p output/apk && cp \"$(ls -t android/app/build/outputs/apk/debug/*.apk | head -1)\" output/apk/tartib-v$npm_package_version-uji.apk",
+    "apk:penuh": "NEXT_PUBLIC_EDISI=penuh next build && cap sync android && (cd android && ./gradlew assembleDebug) && mkdir -p output/apk && cp \"$(ls -t android/app/build/outputs/apk/debug/*.apk | head -1)\" output/apk/tartib-v$npm_package_version-penuh.apk",
     "tsc": "tsc --noEmit",
     "test": "vitest run",
     "gate": "bash scripts/gate.sh"
