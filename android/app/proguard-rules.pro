@@ -20,3 +20,16 @@
 # mapping.txt di android/app/build/outputs/mapping/<buildType>/ dari build yang
 # sama (jangan di-commit — tercakup .gitignore `build/`).
 -renamesourcefileattribute SourceFile
+
+-renamesourcefileattribute SourceFile
+
+# Capacitor membaca plugin, @PluginMethod, dan @Permission lewat refleksi — tanpa
+# aturan ini R8 mengacak/membuang anotasinya dan pemanggilan plugin crash
+# (terbukti 24 Sep 2026: Geolocation.checkPermissions → NullPointerException, kiblat gagal).
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }
+-keep class com.getcapacitor.** { *; }
+-keep class com.capacitorjs.plugins.** { *; }
+-keep class io.ionic.libs.** { *; }
+-keepclassmembers class * { @com.getcapacitor.PluginMethod public *; @com.getcapacitor.annotation.PermissionCallback *; @com.getcapacitor.annotation.ActivityCallback *; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
