@@ -302,7 +302,7 @@ K-28) dan **K-30** (dukungan, tanda tangan, kunci lama).
 - [x] `pnpm tsc` bersih, `pnpm test` lulus (354/354), `pnpm gate` lulus (8/8) — 2026-10-06
 - [x] `pnpm apk` → APK release bertanda tangan kunci lama, `versionCode` 2 (`tartib-v0.2.0.apk`)
 - [x] SHA-256 APK dicatat di PROJECT-STATE
-- [ ] **Verifikasi manual Ahmed** (gate hanya ditutup Ahmed) — buat SOP kustom ke-3 dan template ke-5 tanpa
+- [x] **Verifikasi manual Ahmed** — **Gate R DITUTUP 2026-10-07** atas pernyataan Ahmad ("ok kerjakan") sesudah uji adb di HP (APK menimpa, tanpa peringatan, Laporkan Bug & Dukung membuka WA). Butir aslinya: buat SOP kustom ke-3 dan template ke-5 tanpa
       pesan batas; Pengaturan › Tentang: Laporkan Bug & Dukung membuka WhatsApp; APK resmi tanpa peringatan;
       APK menimpa versi uji/penuh lama tanpa copot-pasang, data tetap.
 
