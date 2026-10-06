@@ -1,6 +1,8 @@
 package id.tartib.app;
 
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
@@ -18,15 +20,17 @@ import java.security.MessageDigest;
  * 1. WebView tidak bisa di-inspect (chrome://inspect) di build mana pun.
  * 2. Saat mulai, SHA-256 sertifikat penandatangan APK yang sedang berjalan
  *    dibandingkan dengan sidik jari keystore resmi. APK yang dibongkar lalu
- *    ditandatangani ulang dengan kunci lain (fork / repack) berhenti di dialog
- *    peringatan dan ditutup. Sepenuhnya offline.
+ *    ditandatangani ulang dengan kunci lain (fork / repack) menampilkan peringatan
+ *    "bukan versi resmi" — aplikasi TIDAK ditutup dan data tidak disentuh
+ *    (rilis gratis, K-30). Sepenuhnya offline.
  *
  * Keystore resmi saat ini = keystore DEBUG di mesin pembangun
  * (~/.android/debug.keystore, CN=Android Debug) karena `pnpm build:apk`
  * menjalankan `assembleDebug` tanpa signingConfig khusus. Kalau keystore
  * penanda tangan diganti (mis. pindah ke keystore rilis atau membangun di
  * mesin lain dengan debug.keystore berbeda), konstanta SIDIK_JARI_RESMI WAJIB
- * ikut diganti — kalau tidak, APK resmi pun akan menolak berjalan.
+ * ikut diganti — kalau tidak, APK resmi pun menampilkan peringatan. Jangan
+ * mengganti keystore yang sudah dipakai APK beredar: pembaruan harus menimpanya.
  *
  * Batasan (jujur): ini hanya mempersulit, bukan mencegah mutlak — siapa pun
  * yang bisa mengubah bytecode Java juga bisa mencabut pemeriksaan ini.
@@ -43,20 +47,28 @@ public class MainActivity extends BridgeActivity {
     // Setelah super.onCreate: menimpa pengaturan Bridge Capacitor apa pun.
     WebView.setWebContentsDebuggingEnabled(false);
     if (!tandaTanganResmi()) {
-      tolakBukanRilisResmi();
+      peringatkanBukanRilisResmi();
     }
   }
 
-  private void tolakBukanRilisResmi() {
+  private static final String KANAL_RESMI = "https://syajarah.com";
+
+  /** Peringatan saja: aplikasi tetap berjalan, data tidak diubah. */
+  private void peringatkanBukanRilisResmi() {
     new AlertDialog.Builder(this)
-      .setTitle("Bukan rilis resmi")
+      .setTitle("Bukan versi resmi")
       .setMessage(
-        "Berkas aplikasi ini telah diubah dan ditandatangani ulang, " +
-        "sehingga bukan rilis resmi Tartib. Pasang aplikasi dari " +
-        "sumber resmi pengembang (ahmadbs@askarquran)."
+        "Ini bukan versi resmi Tartib. Unduh dari syajarah.com agar aman " +
+        "dan mendapat pembaruan. Data Anda tidak diubah."
       )
-      .setCancelable(false)
-      .setPositiveButton("Tutup", (d, w) -> finishAffinity())
+      .setPositiveButton("Buka syajarah.com", (d, w) -> {
+        try {
+          startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(KANAL_RESMI)));
+        } catch (Exception e) {
+          // Tidak ada peramban — biarkan aplikasi tetap berjalan.
+        }
+      })
+      .setNegativeButton("Lanjutkan", null)
       .show();
   }
 
