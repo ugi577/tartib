@@ -289,19 +289,19 @@ Arahan Ahmad (2026-10-06): Tartib dirilis gratis, semua fitur tanpa syarat. Kepu
 K-28) dan **K-30** (dukungan, tanda tangan, kunci lama).
 
 1. **R1 Audit** — tabel temuan K-29. ✅
-2. **R2 Buka semua** — hapus `src/tartib/lib/edisi.ts`, `cekBatasSopUji` (`sopService.ts`), `cekBatasTemplateUji`
+2. **R2 Buka semua** ✅ `2f458ec` — hapus `src/tartib/lib/edisi.ts`, `cekBatasSopUji` (`sopService.ts`), `cekBatasTemplateUji`
    (`templateService.ts`); watermark (`page.tsx`), kaki cetak (`layout.tsx`), Kontak Developer (`TentangView.tsx`)
    tanpa syarat edisi; `edisiUji.test.ts` → `rilisGratis.test.ts` (papan kustom ke-3 & template aktif ke-5 diterima).
-3. **R3 Tentang & Dukungan** — `src/tartib/lib/tentang.ts` + kartu di `TentangView.tsx`: versi, Laporkan Bug,
+3. **R3 Tentang & Dukungan** ✅ `2f458ec` — `src/tartib/lib/tentang.ts` + kartu di `TentangView.tsx`: versi, Laporkan Bug,
    Dukung via WhatsApp, kanal resmi, syarat penggunaan.
-4. **R4 Pengamanan rilis** — secret bersih; release R8 + shrink, tanpa source map, tidak debuggable,
+4. **R4 Pengamanan rilis** ✅ `2914a73` — secret bersih; release R8 + shrink, tanpa source map, tidak debuggable,
    `webContentsDebuggingEnabled: false`; `MainActivity` peringatan non-fatal; release ditandatangani kunci lama;
    vc 2 / 0.2.0 + `scripts/cek-versi.mjs`; `pnpm apk`.
 
 **Gate R**
-- [ ] `pnpm tsc` bersih, `pnpm test` lulus, `pnpm gate` lulus
-- [ ] `pnpm apk` → APK release bertanda tangan kunci lama, `versionCode` 2
-- [ ] SHA-256 APK dicatat di PROJECT-STATE
+- [x] `pnpm tsc` bersih, `pnpm test` lulus (354/354), `pnpm gate` lulus (8/8) — 2026-10-06
+- [x] `pnpm apk` → APK release bertanda tangan kunci lama, `versionCode` 2 (`tartib-v0.2.0.apk`)
+- [x] SHA-256 APK dicatat di PROJECT-STATE
 - [ ] **Verifikasi manual Ahmed** (gate hanya ditutup Ahmed) — buat SOP kustom ke-3 dan template ke-5 tanpa
       pesan batas; Pengaturan › Tentang: Laporkan Bug & Dukung membuka WhatsApp; APK resmi tanpa peringatan;
       APK menimpa versi uji/penuh lama tanpa copot-pasang, data tetap.
