@@ -5,7 +5,6 @@ import { buatId, tartibDb } from '../db/schema';
 import { parseRumusQty, RumusError } from '../lib/rumusQty';
 import { urutanBerikutnya } from '../lib/urutan';
 import type { Fase, JenisAcara, Template, TemplateItem } from '../types';
-import { BATAS_UJI, EDISI_UJI, PESAN_BATAS_UJI } from '../lib/edisi';
 
 export class TemplateError extends Error {
   constructor(message: string) {
@@ -96,15 +95,7 @@ export async function daftarJenisAcara(): Promise<JenisAcara[]> {
   return semua.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
 }
 
-// Edisi uji: jumlah template aktif dibatasi (versi lama yang diarsip tidak dihitung).
-async function cekBatasTemplateUji(): Promise<void> {
-  if (!EDISI_UJI) return;
-  const aktif = await tartibDb.template.filter((t) => t.aktif).count();
-  if (aktif >= BATAS_UJI.templateAktif) throw new TemplateError(PESAN_BATAS_UJI);
-}
-
 export async function buatTemplate(input: { jenisAcaraId: string; nama: string; catatan?: string }): Promise<Template> {
-  await cekBatasTemplateUji();
   const jenisAcara = await tartibDb.jenisAcara.get(input.jenisAcaraId);
   if (!jenisAcara) throw new TemplateError('Jenis acara tidak ditemukan');
   const template: Template = {
@@ -154,7 +145,6 @@ async function salinKeTemplateBaru(templateId: string, buatBaru: (sumber: Templa
 }
 
 export async function duplikatTemplate(templateId: string, nama?: string): Promise<Template> {
-  await cekBatasTemplateUji();
   return salinKeTemplateBaru(templateId, (sumber) => templateUntukDuplikat(sumber, nama));
 }
 
