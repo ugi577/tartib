@@ -4,6 +4,10 @@ Log keputusan permanen. **Entry terbaru di ATAS.** Format: `K-xx — tanggal —
 
 ---
 
+## K-31 — 2026-10-07 — Identitas pengembang baru
+
+Arahan pemilik 7 Okt 2026: identitas pengembang di watermark dan halaman Tentang diganti dari `ahmadbs@askarquran · 085212351117` menjadi **`ahmadbs · kontak@syajarah.com · 085212351117`**. Nomor dan tautan WhatsApp (`wa.me/6285212351117`) tidak berubah. Mengubah K-27 butir 1–2.
+
 ## K-30 — 2026-10-06 — Rilis gratis: Tentang & Dukungan, peringatan tanda tangan, kunci lama
 
 Arahan Ahmad 6 Okt 2026: semua aplikasi Syajarah dirilis gratis. Keputusan (Batch R, cabang `batch-r-rilis-gratis`):
