@@ -4,7 +4,8 @@
 
 ## Posisi
 
-- **Tanggal:** 2026-10-06
+- **Tanggal:** 2026-10-07
+- **Sesi 23 (lanjutan):** identitas baru `ahmadbs · kontak@syajarah.com · 085212351117` (K-31); APK dibangun ulang, SHA-256 **`c530615a84427ac99feab0fb697e1181ac5ce9bcc70f6a5a60437e9446f15edd`** (menggantikan `4d4e3605…`). Diuji di HP Ahmad (SM-S916B, Android 16) lewat adb 7 Okt 2026: `adb install -r` menimpa versi lama tanpa copot-pasang (firstInstallTime tetap), tidak ada dialog "Bukan versi resmi", watermark baru tampil, tombol Laporkan Bug dan Dukung via WhatsApp membuka WhatsApp (tidak ada pesan dikirim).
 - **Sesi 23 — Batch R rilis gratis (K-29, K-30, PLAN v1.32)** — cabang **`batch-r-rilis-gratis`** (belum di-merge;
   merge `--no-ff` setelah Ahmed menutup Gate R). Edisi uji/penuh (K-28) dicabut: batas papan SOP kustom & template
   aktif dihapus; watermark, kaki cetak "(gratis)", Kontak Developer selalu tampil; kartu **Tentang & Dukungan** di
