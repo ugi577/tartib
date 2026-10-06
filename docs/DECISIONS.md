@@ -4,7 +4,54 @@ Log keputusan permanen. **Entry terbaru di ATAS.** Format: `K-xx — tanggal —
 
 ---
 
-## K-28 — 2026-09-24 — Edisi uji & edisi penuh (dua APK, opsi 1A)
+## K-31 — 2026-10-07 — Identitas pengembang baru
+
+Arahan pemilik 7 Okt 2026: identitas pengembang di watermark dan halaman Tentang diganti dari `ahmadbs@askarquran · 085212351117` menjadi **`ahmadbs · kontak@syajarah.com · 085212351117`**. Nomor dan tautan WhatsApp (`wa.me/6285212351117`) tidak berubah. Mengubah K-27 butir 1–2.
+
+## K-30 — 2026-10-06 — Rilis gratis: Tentang & Dukungan, peringatan tanda tangan, kunci lama
+
+Arahan Ahmad 6 Okt 2026: semua aplikasi Syajarah dirilis gratis. Keputusan (Batch R, cabang `batch-r-rilis-gratis`):
+
+1. **Tentang & Dukungan** di Pengaturan › Tentang (`TentangView`, data `src/tartib/lib/tentang.ts`): versi,
+   **Laporkan Bug** (`wa.me/6285212351117`, pesan terisi nama aplikasi + versi), **Dukung pengembang** lewat
+   WhatsApp langsung (keputusan Ahmad: Saweria diganti WA; tombol Dukung ada di semua build — Tartib tidak
+   punya masalah lisensi konten), kanal resmi `syajarah.com`, syarat penggunaan (gratis; dilarang dijual ulang
+   atau disebar dalam bentuk modifikasi tanpa izin). Grup penguji: belum ada → tidak tampil.
+2. **Watermark layar & kartu Kontak Developer selalu tampil** (K-27 berlaku untuk semua build). Kaki cetak
+   `@page` tetap ada di semua build, teksnya jadi "Dibuat dengan Syajarah.Tartib (gratis) · 0852-1235-1117" —
+   kata "versi gratis" menyiratkan ada versi berbayar.
+3. **Cek tanda tangan tidak lagi menutup aplikasi:** tidak cocok → dialog "Ini bukan versi resmi, unduh dari
+   syajarah.com" + Lanjutkan; data tidak disentuh.
+4. **Keystore tidak diganti.** APK yang beredar (`tartib-v0.1.0-uji/penuh.apk`) bertanda tangan debug keystore
+   MacBook (`a234e709…59e6`). `pnpm apk` = **buildType release** (R8 + shrink, tidak debuggable) yang
+   ditandatangani kunci yang sama (`signingConfigs.debug`) → pembaruan menimpa APK lama.
+5. Versi **0.2.0 / versionCode 2** di `package.json`, `build.gradle`, `tentang.ts` (dulu 0.1.0 / "1.0");
+   `scripts/cek-versi.mjs` menggagalkan build bila berbeda.
+6. Build web publik (`sync-publik.sh` → ugi577.github.io/tartib) ikut tanpa batas begitu disinkron — sinkron
+   publik tetap menunggu perintah Ahmad.
+
+## K-29 — 2026-10-06 — Rilis gratis: audit kunci fitur (mencabut K-28)
+
+Grep `premium|pro|isPro|license|lisensi|aktivasi|activation|trial|paywall|locked|kuota|subscription|purchase|beli|versi lengkap|versi penuh|store`
+di `src/`, `android/app/src/main/java`, `package.json`, `next.config.mjs`:
+
+| Temuan | Letak | Sifat | Tindakan |
+|---|---|---|---|
+| `EDISI`, `EDISI_UJI`, `BATAS_UJI` (SOP kustom ≤ 2, template aktif ≤ 4), `PESAN_BATAS_UJI` ("Versi lengkap tanpa batas: WhatsApp … atau syajarah.com/store") | `src/tartib/lib/edisi.ts` | **Kuota trial + upsell** | Hapus berkas |
+| `cekBatasSopUji()` di tambah/duplikat/impor papan | `src/tartib/services/sopService.ts` | Kuota | Hapus |
+| `cekBatasTemplateUji()` di buat/duplikat template | `src/tartib/services/templateService.ts` | Kuota | Hapus |
+| Kaki cetak "(versi gratis)" hanya di edisi uji | `src/app/layout.tsx` | Pembeda versi bayar | Selalu, teks "(gratis)" |
+| Watermark & Kontak Developer hanya di edisi uji | `src/app/page.tsx`, `TentangView.tsx` | Pembeda versi bayar | Selalu |
+| `apk:uji` / `apk:penuh` | `package.json` | Dua APK | Diganti `apk` |
+| Uji batas edisi | `src/tartib/services/edisiUji.test.ts` | — | Diganti uji "tanpa batas" (`rilisGratis.test.ts`) |
+| `kuota` di kata kunci ikon (`ikonKontekstual.ts`) | — | Kata "kuota internet" untuk ikon HP, bukan kunci | Tidak diubah |
+| Tidak ada server verifikasi lisensi, kode aktivasi, langganan, label Pro | — | — | — |
+
+**Secret:** tidak ada `.env`; Client ID Google Drive diisi pengguna di Pengaturan (tidak tertanam); `Bearer`
+di `gdrive.ts` = token OAuth pengguna saat runtime; `process.env` klien hanya `NEXT_PUBLIC_EDISI` (dihapus) dan
+`NEXT_PUBLIC_BASE_PATH`. Bundel diperiksa sesudah build. **K-28 dicabut.**
+
+## K-28 — 2026-09-24 — Edisi uji & edisi penuh (dua APK, opsi 1A) — **DICABUT 2026-10-06 (K-29)**
 
 Arahan Ahmad: APK yang diunduh tanpa bayar tidak terbuka penuh; setelah bayar (QRIS/transfer) dibuka penuh.
 Keputusan: satu basis kode, flag build `NEXT_PUBLIC_EDISI` (`src/tartib/lib/edisi.ts`), **bawaan `uji`** (fail-safe).

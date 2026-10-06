@@ -10,7 +10,10 @@
 
 import { DIVISI_BAKU } from '../db/seed';
 import { KELAS } from '../ui/kelas';
-import { EDISI_UJI } from '../lib/edisi';
+import {
+  GRUP_PENGUJI, KANAL_RESMI, NAMA_APP, PENGEMBANG, SYARAT_PENGGUNAAN, TELEPON_PENGEMBANG, VERSI,
+  tautanDukung, tautanLaporBug,
+} from '../lib/tentang';
 
 const KEMAMPUAN: ReadonlyArray<{ tab: string; judul: string; isi: string }> = [
   {
@@ -136,21 +139,48 @@ export function TentangView() {
         </p>
       </section>
 
-      {EDISI_UJI && (
+      <section className={KELAS.kartuIsi}>
+        <h3 className={KELAS.judulKartu}>Tentang &amp; Dukungan</h3>
+        <p className="mt-1 text-sm text-teks-sedang">
+          {NAMA_APP} versi <span className="font-semibold text-teks-kuat">{VERSI}</span> — gratis, tanpa aktivasi.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {GRUP_PENGUJI && (
+            <a href={GRUP_PENGUJI} target="_blank" rel="noopener noreferrer" className={KELAS.tombolSekunder}>
+              Gabung Grup Penguji
+            </a>
+          )}
+          <a href={tautanLaporBug()} target="_blank" rel="noopener noreferrer" className={KELAS.tombolSekunder}>
+            Laporkan Bug (WhatsApp)
+          </a>
+          <a href={tautanDukung()} target="_blank" rel="noopener noreferrer" className={KELAS.tombolUtama}>
+            Dukung via WhatsApp
+          </a>
+          <a href={KANAL_RESMI} target="_blank" rel="noopener noreferrer" className={KELAS.tombolSekunder}>
+            Kanal resmi: syajarah.com
+          </a>
+        </div>
+        <h4 className="mt-4 text-sm font-semibold text-teks-kuat">Syarat penggunaan</h4>
+        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-teks-sedang">
+          {SYARAT_PENGGUNAAN.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+
       <section className={KELAS.kartuIsi}>
         <h3 className={KELAS.judulKartu}>Kontak Developer</h3>
         <p className="mt-1 text-sm text-teks-sedang">
           Pengembangan &amp; dukungan aplikasi ini dikelola oleh:{' '}
-          <span className="font-medium text-teks-kuat">ahmadbs@askarquran</span>
+          <span className="font-medium text-teks-kuat">{PENGEMBANG}</span>
         </p>
         <p className="mt-2 text-sm text-teks-sedang">
           WhatsApp / telepon:{' '}
-          <a href="tel:085212351117" className="font-medium text-aksen-700 hover:underline">
-            085212351117
+          <a href={`tel:${TELEPON_PENGEMBANG}`} className="font-medium text-aksen-700 hover:underline">
+            {TELEPON_PENGEMBANG}
           </a>
         </p>
       </section>
-      )}
     </div>
   );
 }

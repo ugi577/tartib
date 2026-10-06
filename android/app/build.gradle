@@ -7,8 +7,8 @@ android {
         applicationId "id.tartib.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "0.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -20,8 +20,12 @@ android {
     // `assembleDebug` (pnpm build:apk), jadi debug ikut dikeraskan — R8
     // (minify + shrink), tidak debuggable. Penanda tangan = keystore debug di
     // mesin pembangun; sidik jarinya dikunci di MainActivity.SIDIK_JARI_RESMI.
+    // Batch R (K-30): APK rilis gratis = `pnpm apk` (assembleRelease), ditandatangani
+    // kunci LAMA yang sama (debug keystore MacBook, a234e709…) supaya menimpa APK
+    // uji/penuh yang sudah beredar.
     buildTypes {
         release {
+            signingConfig signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

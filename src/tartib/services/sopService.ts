@@ -10,7 +10,6 @@
 import { buatId, tartibDb } from '../db/schema';
 import { urutanBerikutnya } from '../lib/urutan';
 import type { Sop, SopItem, SopSubItem } from '../types';
-import { BATAS_UJI, EDISI_UJI, PESAN_BATAS_UJI } from '../lib/edisi';
 
 export class SopError extends Error {
   constructor(message: string) {
@@ -328,16 +327,8 @@ export async function daftarSubItemSop(sopId: string): Promise<SopSubItem[]> {
   return semua.sort((a, b) => (a.itemId === b.itemId ? a.urutan - b.urutan : 0));
 }
 
-// Edisi uji: papan SOP buatan sendiri dibatasi (papan baku tidak dihitung).
-async function cekBatasSopUji(): Promise<void> {
-  if (!EDISI_UJI) return;
-  const kustom = (await daftarSop()).filter((s) => !s.baku).length;
-  if (kustom >= BATAS_UJI.sopKustom) throw new SopError(PESAN_BATAS_UJI);
-}
-
 export async function tambahSop(input: InputSop): Promise<Sop> {
   const isi = inputSopSah(input);
-  await cekBatasSopUji();
   const sop: Sop = {
     id: buatId(),
     ...isi,
@@ -368,7 +359,6 @@ export async function hapusSop(id: string): Promise<void> {
 }
 
 export async function duplikatSop(id: string): Promise<Sop> {
-  await cekBatasSopUji();
   const sumber = await ambilSop(id);
   const [items, subItems, semua] = await Promise.all([daftarItemSop(id), daftarSubItemSop(id), daftarSop()]);
   const { sop, item, subItem } = salinanSop(sumber, items, subItems, urutanBerikutnya(semua));
@@ -382,7 +372,6 @@ export async function duplikatSop(id: string): Promise<Sop> {
 
 /** Simpan hasil impor dokumen sebagai SOP kustom baru — atomik (gagal satu, batal semua). */
 export async function imporSopPapan(input: InputImporSop): Promise<Sop> {
-  await cekBatasSopUji();
   const { sop, item, subItem } = bangunStrukturImporPapan(input);
   sop.urutan = urutanBerikutnya(await daftarSop());
   await tartibDb.transaction('rw', tartibDb.sop, tartibDb.sopItem, tartibDb.sopSubItem, async () => {
