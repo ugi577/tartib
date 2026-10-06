@@ -283,7 +283,34 @@ seperti anggota dan tugasnya"); pastikan cetak PDF A4/F4/ukuran lain + export/im
 
 ---
 
+## Batch R — Rilis Gratis · `clo` high · branch `batch-r-rilis-gratis`
+
+Arahan Ahmad (2026-10-06): Tartib dirilis gratis, semua fitur tanpa syarat. Keputusan: **K-29** (audit, mencabut
+K-28) dan **K-30** (dukungan, tanda tangan, kunci lama).
+
+1. **R1 Audit** — tabel temuan K-29. ✅
+2. **R2 Buka semua** — hapus `src/tartib/lib/edisi.ts`, `cekBatasSopUji` (`sopService.ts`), `cekBatasTemplateUji`
+   (`templateService.ts`); watermark (`page.tsx`), kaki cetak (`layout.tsx`), Kontak Developer (`TentangView.tsx`)
+   tanpa syarat edisi; `edisiUji.test.ts` → `rilisGratis.test.ts` (papan kustom ke-3 & template aktif ke-5 diterima).
+3. **R3 Tentang & Dukungan** — `src/tartib/lib/tentang.ts` + kartu di `TentangView.tsx`: versi, Laporkan Bug,
+   Dukung via WhatsApp, kanal resmi, syarat penggunaan.
+4. **R4 Pengamanan rilis** — secret bersih; release R8 + shrink, tanpa source map, tidak debuggable,
+   `webContentsDebuggingEnabled: false`; `MainActivity` peringatan non-fatal; release ditandatangani kunci lama;
+   vc 2 / 0.2.0 + `scripts/cek-versi.mjs`; `pnpm apk`.
+
+**Gate R**
+- [ ] `pnpm tsc` bersih, `pnpm test` lulus, `pnpm gate` lulus
+- [ ] `pnpm apk` → APK release bertanda tangan kunci lama, `versionCode` 2
+- [ ] SHA-256 APK dicatat di PROJECT-STATE
+- [ ] **Verifikasi manual Ahmed** (gate hanya ditutup Ahmed) — buat SOP kustom ke-3 dan template ke-5 tanpa
+      pesan batas; Pengaturan › Tentang: Laporkan Bug & Dukung membuka WhatsApp; APK resmi tanpa peringatan;
+      APK menimpa versi uji/penuh lama tanpa copot-pasang, data tetap.
+
+---
+
 ## Changelog PLAN
+
+- **2026-10-06 — v1.32** — **Batch R — rilis gratis** ditambahkan (K-29, K-30).
 
 - **2026-09-08 — v1.31** — **Sesi 22 — pembersihan kekacauan untuk rilis publik (K-26)** — arahan Ahmed: *"banyak sekali kekacauan di proyek ini, spt header di beberapa menu terlalu besar, fungsi copi paste dll di struktur organisasi, print privew yg tdk mengikuti ukuran kertas sebenarnya, aplikasi ini jg akan direkomendasikan dr menu studio print di proyek mahad app v3 selain defaultnya berdiri sendiri untuk siapapun yg instal"* + *"ingat sll amankan proses yg brjalan karena bisa berhenti tiba2 krn limit agen"*. **Audit multi-agen** (workflow 6 pencari: header, copy-paste, cetak, umum, browser headless Chrome, mobile) → **99 temuan** terdokumentasi di `docs/context/SESI-22-STATE.md`; verifikasi adversarial terputus limit sesi (temuan mentah diperiksa manual). **Eksekusi paralel 5 agen worktree** (kepemilikan berkas disjoint) + koordinator, merge `--no-ff` per agen dengan gate tsc/lint/vitest. Hasil: (1) **cetak mengikuti kertas** — `lib/cetak/kertas.ts` satu sumber (A4, F4 215×330, Letter, Legal, A5, Thermal 80/58), `@page` bersarang di globals.css (terbukti kosong di CSSOM) dihapus dan diganti suntikan `<style>` oleh `standaloneHost.cetak({jenis:'kanvas'})` + `body.cetak-lembar`, `PrintReadyCanvas` lembar mm tetap + pas-lebar + batas cetak = margin + perkiraan halaman, `CanvasHubView` kop dari Pengaturan & tiket dari data nyata; (2) **header kompak** — `HeaderView`/`SubNav` di semua view, nama menu satu per tujuan, banner beranda ringkas, 10 kartu pintu masuk (Template/Acara/Tamu/Evaluasi/e-Konfirmasi/Jadwal KBM kembali terjangkau), `?dok=` untuk kanvas, ⌘K membuka pencarian; (3) **copy-paste struktur** — klip bertipe reaktif, potong = pindah transaksional (`pindahkanItem/pindahkanSubItem/salinItemKePapan/duplikatItemSop`), builder menu tunggal, tombol ⋯ untuk sentuh, tanpa label shortcut palsu, `SopView` dipecah ke `components/struktur/*`; (4) **kejujuran produk** — hack nama PIC dihapus, seed & preset tanpa nama pribadi, printer hanya dialog sistem (simulasi/BT-USB palsu dihapus), preset SOP membuat Template nyata (`terapkanPresetSop` + 22 test), konfirmasi sebelum menimpa struktur/jadwal, identitas produk satu kalimat; (5) **KBM** — toolbar keluar dari kertas (portal ke `#kanvas-toolbar-slot`), nol alert/confirm, hari kanonik 'Jumat', kop bergaya dokumen; (6) `AppDialog`/`ContextMenu` portal ke body + keyboard, `PemilihIkonManual` tanpa `dark:`; (7) `buatId` fallback non-HTTPS, `NEXT_DIST_DIR` untuk build verifikasi tanpa mematikan dev. **Ukur nyata 375px** (konten pertama dari atas): beranda 383→198, kanvas 435→179, Preset 255→149, Pengaturan 208→131, Acara/Tamu/Evaluasi/e-Konfirmasi →113; nol overflow; CSSOM saat cetak memuat `@page` 210×297 / 297×210 / 80×297. Gate: tsc/lint bersih, vitest (angka final di PROJECT-STATE), build statis sukses. **Tersisa: verifikasi manual Ahmed di device (cetak fisik A4/F4/thermal, sentuh tombol ⋯, APK), sinkron publik.**
 
