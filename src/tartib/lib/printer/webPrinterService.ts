@@ -20,6 +20,7 @@
 // dialog sistem ditutup setelah ambang waktu, 'dibatalkan' bila ditutup
 // cepat, 'gagal' bila callback cetak melempar.
 
+import { Capacitor } from '@capacitor/core';
 import type { ItemAntreanCetak, OrientasiKertas, PerangkatPrinter, UkuranKertas } from '../../types/kbm';
 
 const KUNCI_PRINTER_AKTIF = 'tartib_perangkat_printer_aktif';
@@ -33,6 +34,9 @@ const TENGGAT_AFTERPRINT_MS = 30_000;
 
 export const CATATAN_PENGIRIMAN_BELUM_DIDUKUNG =
   'Pairing saja; pengiriman data cetak belum didukung — dokumen dicetak lewat dialog sistem.';
+
+export const KETERANGAN_PRINTER_ANDROID =
+  'Di HP: pilih printer di dialog cetak Android (NokoPrint, Mopria, atau Simpan PDF). Pasang aplikasi printer dari Play Store bila printer belum muncul.';
 
 // ── Tipe minimal Web Bluetooth / WebUSB (lib.dom belum menyediakannya) ──────
 
@@ -138,14 +142,19 @@ export function putuskanPrinter(): void {
 
 // ── Dukungan API ────────────────────────────────────────────────────────────
 
+/** Apakah berjalan di aplikasi native (Capacitor Android/iOS). */
+export function apakahPlatformNative(): boolean {
+  return Capacitor.isNativePlatform();
+}
+
 /** Web Bluetooth ada? (Chrome/Edge desktop & Chrome Android; tidak di WebView/APK.) */
 export function periksaDukunganBluetooth(): boolean {
-  return Boolean(ambilNavigator()?.bluetooth);
+  return !apakahPlatformNative() && Boolean(ambilNavigator()?.bluetooth);
 }
 
 /** WebUSB ada? (Chromium desktop & Chrome Android; tidak di WebView/APK.) */
 export function periksaDukunganUsb(): boolean {
-  return Boolean(ambilNavigator()?.usb);
+  return !apakahPlatformNative() && Boolean(ambilNavigator()?.usb);
 }
 
 /** Printer yang hanya bisa di-pairing, belum bisa dikirimi data cetak. */
@@ -154,8 +163,10 @@ export function apakahPairingSaja(p: PerangkatPrinter | null): boolean {
 }
 
 /** Keterangan jujur satu baris untuk badge/dialog. */
-export function keteranganPrinter(p: PerangkatPrinter | null): string {
-  if (!p || p.tipe === 'system') return 'Dialog cetak sistem / Simpan sebagai PDF';
+export function keteranganPrinter(p: PerangkatPrinter | null, native = apakahPlatformNative()): string {
+  if (!p || p.tipe === 'system') {
+    return native ? KETERANGAN_PRINTER_ANDROID : 'Dialog cetak sistem / Simpan sebagai PDF';
+  }
   if (p.tipe === 'bluetooth') return `Bluetooth · ${p.terhubung ? 'terhubung' : 'terpasang, belum terhubung'} · ${CATATAN_PENGIRIMAN_BELUM_DIDUKUNG}`;
   if (p.tipe === 'usb') return `USB · ${p.terhubung ? 'terbuka' : 'terpasang'} · ${CATATAN_PENGIRIMAN_BELUM_DIDUKUNG}`;
   return 'Perangkat tidak dikenal';

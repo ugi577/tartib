@@ -9,7 +9,9 @@
 
 ## Posisi
 
-- **Tanggal:** 2026-10-07
+- **Tanggal:** 2026-12-11
+- **Sesi 24 — Jembatan PrintManager Android (cabang `agen/cetak-android-printmanager`, belum di-merge):** `CetakPlugin` (`id.tartib.app`, `@CapacitorPlugin(name="Cetak")`, didaftarkan sebelum `super.onCreate` di `MainActivity` tanpa mengubah cek sidik jari) membuka dialog cetak sistem Android via `WebView.createPrintDocumentAdapter` + `PrintManager.print`, menyelesaikan promise di `onFinish()` agar `@page` dan kelas `cetak-lembar`/`cetak-jalur` bertahan selama pratinjau/rendering lalu dibersihkan. `standaloneHost.cetak` memakai plugin `Cetak` di APK native dan tetap `window.print()` di browser; `webPrinterService`/`PrinterStatusBadge` menampilkan keterangan satu baris Android dan menyembunyikan tombol Bluetooth/USB Web di native. Gate: `tsc` bersih, **vitest 360/360 (39 berkas)**, lint bersih, gate 8/8, build statis 5/5 + `cap sync android` + `./gradlew assembleDebug` sukses. **Uji HP (`adb`):** APK debug dipasang ke `SM-S916B` (`RRCW10514VK`) dan `HiBreak` (`B6CLR0B2GH6A006000384`); di `HiBreak` diverifikasi dialog Printer menyembunyikan Bluetooth/USB dan tombol Cetak membuka `com.android.printspooler/.ui.PrintActivity` (A4 tegak 1 hal / mendatar 2 hal). **Belum diuji:** cetak fisik ke NokoPrint/Mopria/Simpan PDF nyata di HP.
+- **Tanggal sebelumnya:** 2026-10-07
 - **Sesi 23 (lanjutan):** identitas baru `ahmadbs · kontak@syajarah.com · 085212351117` (K-31); APK dibangun ulang, SHA-256 **`c530615a84427ac99feab0fb697e1181ac5ce9bcc70f6a5a60437e9446f15edd`** (menggantikan `4d4e3605…`). Diuji di HP Ahmad (SM-S916B, Android 16) lewat adb 7 Okt 2026: `adb install -r` menimpa versi lama tanpa copot-pasang (firstInstallTime tetap), tidak ada dialog "Bukan versi resmi", watermark baru tampil, tombol Laporkan Bug dan Dukung via WhatsApp membuka WhatsApp (tidak ada pesan dikirim).
 - **Sesi 23 — Batch R rilis gratis (K-29, K-30, PLAN v1.32)** — cabang **`batch-r-rilis-gratis`** (belum di-merge;
   merge `--no-ff` setelah Ahmed menutup Gate R). Edisi uji/penuh (K-28) dicabut: batas papan SOP kustom & template

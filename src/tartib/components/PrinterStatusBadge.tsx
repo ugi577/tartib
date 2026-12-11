@@ -21,7 +21,9 @@ import { AppDialog } from './AppDialog';
 import { ambilKertas } from '../lib/cetak/kertas';
 import {
   CATATAN_PENGIRIMAN_BELUM_DIDUKUNG,
+  KETERANGAN_PRINTER_ANDROID,
   apakahPairingSaja,
+  apakahPlatformNative,
   hubungkanPrinterBluetooth,
   hubungkanPrinterSistem,
   hubungkanPrinterUsb,
@@ -34,7 +36,7 @@ import {
 import type { PerangkatPrinter } from '../types/kbm';
 import { KELAS } from '../ui/kelas';
 
-const KETERANGAN_TIDAK_TERSEDIA = 'Tidak tersedia di aplikasi Android — gunakan Printer Sistem';
+const KETERANGAN_TIDAK_TERSEDIA = 'Tidak tersedia di peramban ini — gunakan Printer Sistem';
 
 function IkonPrinter({ className }: { className: string }) {
   return (
@@ -97,10 +99,12 @@ export function PrinterStatusBadge() {
   const [adaBt, setAdaBt] = useState(false);
   const [adaUsb, setAdaUsb] = useState(false);
   const [desktop, setDesktop] = useState(false);
+  const [native, setNative] = useState(false);
 
   useEffect(() => subscribePrinter(setPrinter), []);
 
   useEffect(() => {
+    setNative(apakahPlatformNative());
     setAdaBt(periksaDukunganBluetooth());
     setAdaUsb(periksaDukunganUsb());
     try {
@@ -137,7 +141,11 @@ export function PrinterStatusBadge() {
   function pilihSistem() {
     setPesanError(null);
     const dev = hubungkanPrinterSistem();
-    setPesanInfo(`Menggunakan ${dev.nama} — dialog cetak / Simpan sebagai PDF.`);
+    setPesanInfo(
+      native
+        ? `Menggunakan ${dev.nama} — pilih printer di dialog cetak Android.`
+        : `Menggunakan ${dev.nama} — dialog cetak / Simpan sebagai PDF.`,
+    );
   }
 
   function lepas() {
@@ -188,7 +196,7 @@ export function PrinterStatusBadge() {
                   {!printer && <span className={`ml-2 ${KELAS.badgeNetral}`}>bawaan</span>}
                 </p>
                 <p className={`mt-0.5 ${KELAS.keteranganKecil}`}>
-                  {printer ? keteranganPrinter(printer) : 'Dialog cetak / Simpan sebagai PDF'}
+                  {keteranganPrinter(printer, native)}
                 </p>
                 <p className={`mt-0.5 ${KELAS.keteranganKecil}`}>Kertas bawaan: {kertasBawaan}</p>
               </div>
@@ -217,27 +225,35 @@ export function PrinterStatusBadge() {
         <div className="space-y-2">
           <BarisPilihan
             judul="Printer sistem"
-            keterangan="Dialog cetak peramban/OS, termasuk Simpan sebagai PDF. Bekerja di semua perangkat."
+            keterangan={
+              native
+                ? KETERANGAN_PRINTER_ANDROID
+                : 'Dialog cetak peramban/OS, termasuk Simpan sebagai PDF. Bekerja di semua perangkat.'
+            }
             labelTombol={printer?.tipe === 'system' ? 'Dipakai' : 'Pilih'}
             onPilih={pilihSistem}
             nonaktif={printer?.tipe === 'system'}
           />
-          <BarisPilihan
-            judul="Printer Bluetooth"
-            keterangan={adaBt ? CATATAN_PENGIRIMAN_BELUM_DIDUKUNG : KETERANGAN_TIDAK_TERSEDIA}
-            labelTombol="Pasangkan"
-            onPilih={() => void jalankan(hubungkanPrinterBluetooth, 'Gagal memasangkan printer Bluetooth')}
-            nonaktif={!adaBt}
-            sibuk={memuat}
-          />
-          <BarisPilihan
-            judul="Printer USB"
-            keterangan={adaUsb ? CATATAN_PENGIRIMAN_BELUM_DIDUKUNG : KETERANGAN_TIDAK_TERSEDIA}
-            labelTombol="Pasangkan"
-            onPilih={() => void jalankan(hubungkanPrinterUsb, 'Gagal memasangkan printer USB')}
-            nonaktif={!adaUsb}
-            sibuk={memuat}
-          />
+          {!native && (
+            <>
+              <BarisPilihan
+                judul="Printer Bluetooth"
+                keterangan={adaBt ? CATATAN_PENGIRIMAN_BELUM_DIDUKUNG : KETERANGAN_TIDAK_TERSEDIA}
+                labelTombol="Pasangkan"
+                onPilih={() => void jalankan(hubungkanPrinterBluetooth, 'Gagal memasangkan printer Bluetooth')}
+                nonaktif={!adaBt}
+                sibuk={memuat}
+              />
+              <BarisPilihan
+                judul="Printer USB"
+                keterangan={adaUsb ? CATATAN_PENGIRIMAN_BELUM_DIDUKUNG : KETERANGAN_TIDAK_TERSEDIA}
+                labelTombol="Pasangkan"
+                onPilih={() => void jalankan(hubungkanPrinterUsb, 'Gagal memasangkan printer USB')}
+                nonaktif={!adaUsb}
+                sibuk={memuat}
+              />
+            </>
+          )}
         </div>
 
         <p className={`mt-4 ${KELAS.keterangan}`}>

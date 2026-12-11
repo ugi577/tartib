@@ -43,6 +43,7 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    registerPlugin(CetakPlugin.class);
     super.onCreate(savedInstanceState);
     // Setelah super.onCreate: menimpa pengaturan Bridge Capacitor apa pun.
     WebView.setWebContentsDebuggingEnabled(false);
