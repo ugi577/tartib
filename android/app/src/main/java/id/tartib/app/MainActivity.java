@@ -19,27 +19,41 @@ import java.security.MessageDigest;
  *
  * 1. WebView tidak bisa di-inspect (chrome://inspect) di build mana pun.
  * 2. Saat mulai, SHA-256 sertifikat penandatangan APK yang sedang berjalan
- *    dibandingkan dengan sidik jari keystore resmi. APK yang dibongkar lalu
- *    ditandatangani ulang dengan kunci lain (fork / repack) menampilkan peringatan
- *    "bukan versi resmi" — aplikasi TIDAK ditutup dan data tidak disentuh
- *    (rilis gratis, K-30). Sepenuhnya offline.
+ *    dibandingkan dengan daftar sidik jari resmi (SIDIK_JARI_DITERIMA). APK yang
+ *    dibongkar lalu ditandatangani ulang dengan kunci lain (fork / repack)
+ *    menampilkan peringatan "bukan versi resmi" — aplikasi TIDAK ditutup dan data
+ *    tidak disentuh (rilis gratis, K-30). Sepenuhnya offline.
  *
- * Keystore resmi saat ini = keystore DEBUG di mesin pembangun
- * (~/.android/debug.keystore, CN=Android Debug) karena `pnpm build:apk`
- * menjalankan `assembleDebug` tanpa signingConfig khusus. Kalau keystore
- * penanda tangan diganti (mis. pindah ke keystore rilis atau membangun di
- * mesin lain dengan debug.keystore berbeda), konstanta SIDIK_JARI_RESMI WAJIB
- * ikut diganti — kalau tidak, APK resmi pun menampilkan peringatan. Jangan
- * mengganti keystore yang sudah dipakai APK beredar: pembaruan harus menimpanya.
+ * Kunci rilis Play = kunci unggah terpadu syajarah-release; sidik jari lama
+ * (debug keystore MacBook) tetap dipertahankan di daftar terima.
  *
  * Batasan (jujur): ini hanya mempersulit, bukan mencegah mutlak — siapa pun
  * yang bisa mengubah bytecode Java juga bisa mencabut pemeriksaan ini.
  */
 public class MainActivity extends BridgeActivity {
 
-  /** SHA-256 sertifikat keystore resmi, heksadesimal huruf kecil tanpa pemisah. */
+  /** SHA-256 sertifikat kunci unggah terpadu syajarah-release, heks huruf kecil. */
   private static final String SIDIK_JARI_RESMI =
+    "f1843c5e33ba752d8049fb7cfa7e47441eb6532003bef1113e50ef890be608b4";
+
+  /** SHA-256 sertifikat lama (debug keystore MacBook) yang sudah beredar. */
+  private static final String SIDIK_JARI_LAMA =
     "a234e709feb5813f912412c08673df0afd43ceee4070048815c3ff0450a659e6";
+
+  // TODO: tambahkan SHA-256 kunci Play App Signing setelah unggahan pertama ke Play Console.
+  private static final String[] SIDIK_JARI_DITERIMA = {
+    SIDIK_JARI_RESMI,
+    SIDIK_JARI_LAMA,
+  };
+
+  /**
+   * Google Play (Play App Signing) menandatangani ulang AAB dengan kunci
+   * penandatangan aplikasi milik Google, yang sidik jarinya belum diketahui
+   * sebelum AAB pertama diunggah. Supaya salinan resmi dari Play Store tidak
+   * ikut tertolak, aplikasi yang dipasang oleh Play Store dilewatkan sampai
+   * sidik jari Play App Signing ditambahkan ke SIDIK_JARI_DITERIMA.
+   */
+  private static final String PEMASANG_PLAY_STORE = "com.android.vending";
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
@@ -47,7 +61,7 @@ public class MainActivity extends BridgeActivity {
     super.onCreate(savedInstanceState);
     // Setelah super.onCreate: menimpa pengaturan Bridge Capacitor apa pun.
     WebView.setWebContentsDebuggingEnabled(false);
-    if (!tandaTanganResmi()) {
+    if (!tandaTanganResmi() && !dipasangDariPlayStore()) {
       peringatkanBukanRilisResmi();
     }
   }
@@ -93,11 +107,32 @@ public class MainActivity extends BridgeActivity {
       if (tandaTangan == null) return false;
       MessageDigest md = MessageDigest.getInstance("SHA-256");
       for (Signature s : tandaTangan) {
-        if (SIDIK_JARI_RESMI.equals(heks(md.digest(s.toByteArray())))) return true;
+        String heksSertifikat = heks(md.digest(s.toByteArray()));
+        for (String diterima : SIDIK_JARI_DITERIMA) {
+          if (diterima.equals(heksSertifikat)) return true;
+        }
       }
       return false;
     } catch (Exception e) {
       // Tidak bisa membaca tanda tangan sendiri = anggap tidak resmi.
+      return false;
+    }
+  }
+
+  private boolean dipasangDariPlayStore() {
+    try {
+      String pemasang;
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        pemasang = getPackageManager()
+          .getInstallSourceInfo(getPackageName())
+          .getInstallingPackageName();
+      } else {
+        @SuppressWarnings("deprecation")
+        String lama = getPackageManager().getInstallerPackageName(getPackageName());
+        pemasang = lama;
+      }
+      return PEMASANG_PLAY_STORE.equals(pemasang);
+    } catch (Exception e) {
       return false;
     }
   }

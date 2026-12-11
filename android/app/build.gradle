@@ -1,5 +1,17 @@
 apply plugin: 'com.android.application'
 
+// Kunci unggah terpadu syajarah-release: baca android/keystore.properties bila ada,
+// kalau tidak ~/keystore/syajarah-release.properties. Tanpa keduanya, build rilis
+// jatuh ke debug keystore agar build pengembang tetap berjalan.
+def berkasKunciRilis = [
+    rootProject.file('keystore.properties'),
+    new File(System.getProperty('user.home'), 'keystore/syajarah-release.properties'),
+].find { it.isFile() }
+def kunciRilis = new Properties()
+if (berkasKunciRilis != null) {
+    berkasKunciRilis.withInputStream { kunciRilis.load(it) }
+}
+
 android {
     namespace = "id.tartib.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +19,8 @@ android {
         applicationId "id.tartib.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "0.2.0"
+        versionCode 3
+        versionName "0.3.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,16 +28,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // K-27 (standar ADR-033 mahad-askar-app-v3): APK yang dibagikan dibangun
-    // `assembleDebug` (pnpm build:apk), jadi debug ikut dikeraskan — R8
-    // (minify + shrink), tidak debuggable. Penanda tangan = keystore debug di
-    // mesin pembangun; sidik jarinya dikunci di MainActivity.SIDIK_JARI_RESMI.
-    // Batch R (K-30): APK rilis gratis = `pnpm apk` (assembleRelease), ditandatangani
-    // kunci LAMA yang sama (debug keystore MacBook, a234e709…) supaya menimpa APK
-    // uji/penuh yang sudah beredar.
+    signingConfigs {
+        if (berkasKunciRilis != null) {
+            release {
+                storeFile file(kunciRilis.getProperty('storeFile'))
+                storePassword kunciRilis.getProperty('storePassword')
+                keyAlias kunciRilis.getProperty('keyAlias')
+                keyPassword kunciRilis.getProperty('keyPassword')
+            }
+        }
+    }
+    // K-27 (standar ADR-033 mahad-askar-app-v3): build debug ikut dikeraskan (R8 +
+    // tidak debuggable). Build rilis (AAB/APK) ditandatangani kunci unggah terpadu
+    // syajarah-release (fallback ke debug bila berkas properties tidak tersedia);
+    // daftar sidik jari resmi ada di MainActivity.SIDIK_JARI_DITERIMA.
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.findByName('release') ?: signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

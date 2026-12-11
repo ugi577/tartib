@@ -5,7 +5,7 @@
 // scripts/cek-versi.mjs menggagalkan `pnpm apk` bila berbeda. (Jangan import
 // package.json di kode klien: isinya ikut terbundel.)
 
-export const VERSI = '0.2.0';
+export const VERSI = '0.3.0';
 export const NAMA_APP = 'Tartib';
 export const PENGEMBANG = 'ahmadbs · kontak@syajarah.com';
 export const TELEPON_PENGEMBANG = '085212351117';
