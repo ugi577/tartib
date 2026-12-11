@@ -13,3 +13,7 @@ out/
 
 # session/agent artifacts (tidak ikut publik)
 .claude/
+
+# playwright
+test-results/
+playwright-report/
