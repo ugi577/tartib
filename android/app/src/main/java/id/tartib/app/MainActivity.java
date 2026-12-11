@@ -40,20 +40,14 @@ public class MainActivity extends BridgeActivity {
   private static final String SIDIK_JARI_LAMA =
     "a234e709feb5813f912412c08673df0afd43ceee4070048815c3ff0450a659e6";
 
-  // TODO: tambahkan SHA-256 kunci Play App Signing setelah unggahan pertama ke Play Console.
+  // TODO: tambahkan SHA-256 kunci Play App Signing setelah unggahan pertama ke Play Console
+  // (Play Console → Integritas aplikasi; pola: syajarah.mahaduna IntegritasApk.java). Sampai itu
+  // ditambahkan, salinan dari Play menampilkan peringatan non-fatal — sengaja tidak memakai
+  // pengecualian nama pemasang (com.android.vending) karena nama pemasang bisa dipalsukan.
   private static final String[] SIDIK_JARI_DITERIMA = {
     SIDIK_JARI_RESMI,
     SIDIK_JARI_LAMA,
   };
-
-  /**
-   * Google Play (Play App Signing) menandatangani ulang AAB dengan kunci
-   * penandatangan aplikasi milik Google, yang sidik jarinya belum diketahui
-   * sebelum AAB pertama diunggah. Supaya salinan resmi dari Play Store tidak
-   * ikut tertolak, aplikasi yang dipasang oleh Play Store dilewatkan sampai
-   * sidik jari Play App Signing ditambahkan ke SIDIK_JARI_DITERIMA.
-   */
-  private static final String PEMASANG_PLAY_STORE = "com.android.vending";
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
@@ -61,7 +55,7 @@ public class MainActivity extends BridgeActivity {
     super.onCreate(savedInstanceState);
     // Setelah super.onCreate: menimpa pengaturan Bridge Capacitor apa pun.
     WebView.setWebContentsDebuggingEnabled(false);
-    if (!tandaTanganResmi() && !dipasangDariPlayStore()) {
+    if (!tandaTanganResmi()) {
       peringatkanBukanRilisResmi();
     }
   }
@@ -115,24 +109,6 @@ public class MainActivity extends BridgeActivity {
       return false;
     } catch (Exception e) {
       // Tidak bisa membaca tanda tangan sendiri = anggap tidak resmi.
-      return false;
-    }
-  }
-
-  private boolean dipasangDariPlayStore() {
-    try {
-      String pemasang;
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        pemasang = getPackageManager()
-          .getInstallSourceInfo(getPackageName())
-          .getInstallingPackageName();
-      } else {
-        @SuppressWarnings("deprecation")
-        String lama = getPackageManager().getInstallerPackageName(getPackageName());
-        pemasang = lama;
-      }
-      return PEMASANG_PLAY_STORE.equals(pemasang);
-    } catch (Exception e) {
       return false;
     }
   }
