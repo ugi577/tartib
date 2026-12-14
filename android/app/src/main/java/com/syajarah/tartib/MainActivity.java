@@ -1,4 +1,4 @@
-package id.tartib.app;
+package com.syajarah.tartib;
 
 import android.app.AlertDialog;
 import android.content.Intent;

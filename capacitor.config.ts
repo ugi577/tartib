@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // Bungkus WebView untuk build Android (debug/release). webDir menunjuk ke
 // hasil `next build` dengan output: 'export' (folder out/).
 const config: CapacitorConfig = {
-  appId: 'id.tartib.app',
+  appId: 'com.syajarah.tartib',
   appName: 'Tartib',
   webDir: 'out',
   android: {

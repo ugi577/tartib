@@ -13,10 +13,10 @@ if (berkasKunciRilis != null) {
 }
 
 android {
-    namespace = "id.tartib.app"
+    namespace = "com.syajarah.tartib"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "id.tartib.app"
+        applicationId "com.syajarah.tartib"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 3

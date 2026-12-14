@@ -1,4 +1,4 @@
-package id.tartib.app;
+package com.syajarah.tartib;
 
 import android.content.Context;
 import android.os.Bundle;

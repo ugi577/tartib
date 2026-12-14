@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Tartib</string>
     <string name="title_activity_main">Tartib</string>
-    <string name="package_name">id.tartib.app</string>
-    <string name="custom_url_scheme">id.tartib.app</string>
+    <string name="package_name">com.syajarah.tartib</string>
+    <string name="custom_url_scheme">com.syajarah.tartib</string>
 </resources>

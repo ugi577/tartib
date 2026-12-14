@@ -8,7 +8,7 @@
 
 # Aktivitas utama dirujuk manifest (sudah dijaga otomatis) — ditegaskan supaya
 # pemeriksaan tanda tangan di dalamnya tidak pernah ikut "dioptimalkan" hilang.
--keep class id.tartib.app.MainActivity { *; }
+-keep class com.syajarah.tartib.MainActivity { *; }
 
 # Plugin resmi @capacitor/filesystem & @capacitor/share (kode sumber terbuka,
 # tidak ada yang perlu disembunyikan) dijaga utuh sebagai pengaman tambahan —
