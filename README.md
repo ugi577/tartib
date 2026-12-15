@@ -34,7 +34,16 @@ pnpm install
 pnpm dev        # buka http://localhost:3000
 pnpm test       # vitest
 pnpm build      # static export ke ./out
+pnpm e2e        # smoke test E2E (Playwright) terhadap ./out — jalankan build dulu
 ```
+
+Smoke test E2E (`e2e/`) membuka hasil build di Chromium sungguhan, ukuran
+desktop dan ponsel, lalu mengecek alur utama: semua tab terjangkau tanpa error
+console, template contoh muncul, buat acara + isi PIC + ekspor Markdown, data
+bertahan setelah reload, serta kelompok tamu/RSVP yang masuk ke kalkulator
+porsi. Di lokal yang belum punya browser Playwright, jalankan sekali
+`pnpm exec playwright install chromium`. Workflow `CI` menjalankan typecheck,
+unit test, build, dan E2E di setiap push.
 
 ## Deployment
 

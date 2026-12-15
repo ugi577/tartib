@@ -5,7 +5,7 @@
 // useSearchParams dibungkus Suspense karena halaman diprerender statis.
 
 import Link from 'next/link';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AcaraView } from '../tartib/components/AcaraView';
 import { EvaluasiView } from '../tartib/components/EvaluasiView';
@@ -114,12 +114,23 @@ export default function Halaman() {
   // Seed berjalan sekali di titik masuk aplikasi (idempotent — lihat
   // db/seed.ts). Sebelumnya tidak pernah dipanggil sama sekali sehingga
   // pnpm dev selalu mulai kosong; ini bug pra-Batch D, diperbaiki di sini.
+  //
+  // Konten baru dirender SETELAH seed selesai. Efek anak berjalan lebih dulu
+  // dari efek induk, jadi tanpa gerbang ini pengunjung pertama yang membuka
+  // tautan langsung (mis. ?view=template) melihat daftar kosong — view sudah
+  // memuat data sebelum seed sempat menulis. Ditemukan oleh smoke test E2E.
+  const [siap, setSiap] = useState(false);
   useEffect(() => {
-    void jalankanSeed();
+    jalankanSeed()
+      .catch((e: unknown) => console.warn('Seed gagal:', e))
+      .finally(() => setSiap(true));
   }, []);
 
+  const memuat = <main className="flex min-h-screen items-center justify-center text-sm text-teks-halus">Memuat…</main>;
+  if (!siap) return memuat;
+
   return (
-    <Suspense fallback={<main className="flex min-h-screen items-center justify-center text-sm text-teks-halus">Memuat…</main>}>
+    <Suspense fallback={memuat}>
       <Konten />
     </Suspense>
   );
