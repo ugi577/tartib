@@ -7,7 +7,7 @@
 
 export const VERSI = '0.2.0';
 export const NAMA_APP = 'Tartib';
-export const PENGEMBANG = 'ahmadbs · kontak@syajarah.com';
+export const PENGEMBANG = 'ahmadbs · admin@syajarah.com';
 export const TELEPON_PENGEMBANG = '085212351117';
 export const KONTAK_WA = 'https://wa.me/6285212351117';
 export const KANAL_RESMI = 'https://syajarah.com';

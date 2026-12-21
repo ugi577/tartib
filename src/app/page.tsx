@@ -261,7 +261,7 @@ function Konten() {
           teks saja, tidak menangkap sentuhan, tidak ikut tercetak. */}
       <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden pointer-events-none">
         <p className="pointer-events-none mb-1 select-none text-center text-[10px] leading-none tracking-wide text-teks-redup/70">
-          ahmadbs · kontak@syajarah.com · 085212351117
+          ahmadbs · admin@syajarah.com · 085212351117
         </p>
         <nav
           aria-label="Navigasi utama"

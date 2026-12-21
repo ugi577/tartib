@@ -71,7 +71,7 @@ memeriksa sertifikat penandatangannya saat dibuka: APK yang ditandatangani
 kunci lain menolak berjalan. Membangun APK dengan keystore berbeda berarti
 konstanta `SIDIK_JARI_RESMI` di `MainActivity.java` wajib disesuaikan.
 
-Pengembang: ahmadbs · kontak@syajarah.com · 085212351117
+Pengembang: ahmadbs · admin@syajarah.com · 085212351117
 
 ## Deployment
 
